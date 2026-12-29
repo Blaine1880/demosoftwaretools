@@ -147,6 +147,14 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   .pill-btn { border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px; color: var(--ink) !important; }
   .pill-btn:hover { border-color: var(--brand); text-decoration: none; }
 
+  /* Language switch */
+  .lang { display: inline-flex; background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; }
+  .lang button { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .lang button:hover { color: var(--ink); }
+  .lang button.on { background: var(--brand); color: var(--on-brand); }
+  .co-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+  .co-right .secure { justify-self: auto; }
+
   /* Product hero */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; padding: 44px 0 36px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--brand); background: var(--brand-50); border: 1px solid var(--brand-line); border-radius: 999px; padding: 4px 11px; margin-bottom: 14px; }
@@ -360,7 +368,7 @@ window.spendOnePrefill = window.readSpendOnePrefill();
     .grid > div { grid-column: span 2; }
     .pay { grid-template-columns: 1fr; }
     .cols { grid-template-columns: 1fr; }
-    .util .hide-sm, .head-actions .hide-sm { display: none; }
+    .util .hide-sm, .head-actions .hide-sm, .head-actions .pill-btn, .co-right .secure { display: none; }
     .plans-head { align-items: start; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -405,26 +413,27 @@ window.spendOnePrefill = window.readSpendOnePrefill();
 <div id="viewShop">
   <div class="util">
     <div class="wrap">
-      <span>Software für Unternehmen. <b>Monatlich kündbar.</b></span>
-      <span class="hide-sm">Hosting in der EU, DSGVO-konform</span>
+      <span data-i18n="util1">Software für Unternehmen. <b>Monatlich kündbar.</b></span>
+      <span class="hide-sm" data-i18n="util2">Hosting in der EU, DSGVO-konform</span>
     </div>
   </div>
 
   <header class="site">
     <div class="wrap">
-      <a class="logo" href="#" data-go="shop" aria-label="Demo-Software-Tools Startseite">
+      <a class="logo" href="#" data-go="shop" aria-label="Demo-Software-Tools Startseite" data-i18n-aria="ariaHome">
         <span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
         <span>Demo-Software-<b>Tools</b></span>
       </a>
-      <nav class="nav" aria-label="Hauptnavigation">
+      <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="ariaNav">
         <a href="#" class="active" data-go="shop">Demo AI Studio</a>
-        <a href="#plans">Preise</a>
-        <a href="#compare">Funktionen</a>
-        <a href="#faq">Häufige Fragen</a>
+        <a href="#plans"><span data-i18n="navPricing">Preise</span></a>
+        <a href="#compare"><span data-i18n="navFeatures">Funktionen</span></a>
+        <a href="#faq"><span data-i18n="navFaq">Häufige Fragen</span></a>
       </nav>
       <div class="head-actions">
-        <a href="#" class="hide-sm" onclick="return false">Anmelden</a>
-        <a href="#" class="pill-btn" onclick="return false">Vertrieb kontaktieren</a>
+        <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a href="#" class="hide-sm" onclick="return false"><span data-i18n="signIn">Anmelden</span></a>
+        <a href="#" class="pill-btn" onclick="return false"><span data-i18n="contactSales">Vertrieb kontaktieren</span></a>
       </div>
     </div>
   </header>
@@ -432,20 +441,20 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   <main class="wrap">
     <section class="hero">
       <div>
-        <span class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>KI-Bildbearbeitung im Browser</span>
+        <span class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span data-i18n="eyebrow">KI-Bildbearbeitung im Browser</span></span>
         <h1>Demo AI Studio</h1>
-        <p class="lead">Bilder freistellen, retuschieren und mit einem Satz verändern. Für Marketing, E-Commerce und Agenturen, mit zentraler Lizenzverwaltung für das ganze Team.</p>
+        <p class="lead" data-i18n="lead">Bilder freistellen, retuschieren und mit einem Satz verändern. Für Marketing, E-Commerce und Agenturen, mit zentraler Lizenzverwaltung für das ganze Team.</p>
         <ul class="hero-facts">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Sofort startklar</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Rechnung mit ausgewiesener MwSt.</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Nutzer jederzeit anpassbar</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="fact1">Sofort startklar</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="fact2">Rechnung mit ausgewiesener MwSt.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="fact3">Nutzer jederzeit anpassbar</span></li>
         </ul>
       </div>
 
-      <figure class="editor" style="margin:0" aria-label="Vorschau des Editors mit Vorher-Nachher-Vergleich">
+      <figure class="editor" style="margin:0" aria-label="Vorschau des Editors mit Vorher-Nachher-Vergleich" data-i18n-aria="ariaEditor">
         <div class="ed-top">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span class="file">Kampagne_Herbst.jpg</span>
+          <span class="file" data-i18n="fileName">Kampagne_Herbst.jpg</span>
           <span class="zoom">100 %</span>
         </div>
         <div class="ed-body">
@@ -459,14 +468,14 @@ window.spendOnePrefill = window.readSpendOnePrefill();
           <div class="stage" id="stage">
             <svg aria-hidden="true"><use href="#scene"/></svg>
             <svg class="before" aria-hidden="true"><use href="#scene"/></svg>
-            <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
+            <span class="tag l" data-i18n="before">Vorher</span><span class="tag r" data-i18n="after">Nachher</span>
             <span class="handle"></span>
-            <input type="range" id="split" min="0" max="100" value="46" aria-label="Vorher-Nachher-Vergleich verschieben">
+            <input type="range" id="split" min="0" max="100" value="46" aria-label="Vorher-Nachher-Vergleich verschieben" data-i18n-aria="ariaSplit">
           </div>
         </div>
         <figcaption class="prompt">
-          <span class="q">Farben wie zur goldenen Stunde, Himmel kräftiger</span>
-          <span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>Anwenden</span>
+          <span class="q" data-i18n="prompt">Farben wie zur goldenen Stunde, Himmel kräftiger</span>
+          <span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg><span data-i18n="apply">Anwenden</span></span>
         </figcaption>
       </figure>
     </section>
@@ -474,19 +483,19 @@ window.spendOnePrefill = window.readSpendOnePrefill();
     <section id="plans" aria-labelledby="plansTitle">
       <div class="plans-head">
         <div>
-          <h2 id="plansTitle">Edition wählen</h2>
-          <p>Alle Preise je Nutzer und Monat, zzgl. MwSt.</p>
+          <h2 id="plansTitle" data-i18n="plansTitle">Edition wählen</h2>
+          <p data-i18n="plansSub">Alle Preise je Nutzer und Monat, zzgl. MwSt.</p>
         </div>
         <div class="controls">
-          <div class="seg" role="group" aria-label="Abrechnungszeitraum">
-            <button type="button" data-cycle="monthly" class="on" aria-pressed="true">Monatlich</button>
-            <button type="button" data-cycle="yearly" aria-pressed="false">Jährlich <span class="save">-20 %</span></button>
+          <div class="seg" role="group" aria-label="Abrechnungszeitraum" data-i18n-aria="ariaCycle">
+            <button type="button" data-cycle="monthly" class="on" aria-pressed="true"><span data-i18n="monthly">Monatlich</span></button>
+            <button type="button" data-cycle="yearly" aria-pressed="false"><span data-i18n="yearly">Jährlich</span> <span class="save">-20 %</span></button>
           </div>
-          <label class="seats"><span>Nutzer</span>
+          <label class="seats"><span data-i18n="users">Nutzer</span>
             <span class="stepper">
-              <button type="button" data-step="-1" aria-label="Einen Nutzer weniger">&minus;</button>
-              <input type="number" id="seats" min="1" max="250" value="1" inputmode="numeric" aria-label="Anzahl Nutzer">
-              <button type="button" data-step="1" aria-label="Einen Nutzer mehr">+</button>
+              <button type="button" data-step="-1" aria-label="Einen Nutzer weniger" data-i18n-aria="ariaLess">&minus;</button>
+              <input type="number" id="seats" min="1" max="250" value="1" inputmode="numeric" aria-label="Anzahl Nutzer" data-i18n-aria="ariaSeats">
+              <button type="button" data-step="1" aria-label="Einen Nutzer mehr" data-i18n-aria="ariaMore">+</button>
             </span>
           </label>
         </div>
@@ -495,29 +504,29 @@ window.spendOnePrefill = window.readSpendOnePrefill();
       <div class="plans" id="planCards"></div>
 
       <div class="trust">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Server in Frankfurt am Main</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Zahlung per Kreditkarte</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Kündigung jederzeit zum Monatsende</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span data-i18n="trust1">Server in Frankfurt am Main</span></span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span data-i18n="trust2">Zahlung per Kreditkarte</span></span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span data-i18n="trust3">Kündigung jederzeit zum Monatsende</span></span>
       </div>
     </section>
 
     <section class="section" id="compare">
-      <h2>Editionen im Vergleich</h2>
+      <h2 data-i18n="compareTitle">Editionen im Vergleich</h2>
       <div class="table-wrap">
         <table class="compare">
-          <thead><tr><th>Funktion</th><th>Basic</th><th class="hl">Professional</th><th>Enterprise</th></tr></thead>
+          <thead><tr><th data-i18n="feature">Funktion</th><th>Basic</th><th class="hl">Professional</th><th>Enterprise</th></tr></thead>
           <tbody id="compareBody"></tbody>
         </table>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <h2>Häufige Fragen</h2>
+      <h2 data-i18n="faqTitle">Häufige Fragen</h2>
       <div class="faq">
-        <details><summary>Wie wird abgerechnet?</summary><p>Monatlich im Voraus je Nutzer, auf Wunsch jährlich mit 20 % Rabatt. Sie erhalten jeden Monat eine Rechnung mit ausgewiesener MwSt. an Ihre Rechnungs-E-Mail.</p></details>
-        <details><summary>Kann ich Nutzer später hinzufügen?</summary><p>Ja. Zusätzliche Nutzer werden anteilig bis zum Ende des laufenden Abrechnungszeitraums berechnet. Nicht mehr benötigte Lizenzen entfallen zum nächsten Abrechnungsdatum.</p></details>
-        <details><summary>Was sind KI-Credits?</summary><p>Jede KI-Aktion wie Freistellen, generatives Füllen oder Hochskalieren verbraucht Credits. Nicht genutzte Credits verfallen am Monatsende.</p></details>
-        <details><summary>Kann ich die Edition wechseln?</summary><p>Ein Upgrade gilt sofort und wird anteilig berechnet. Ein Downgrade wird zum Ende des laufenden Abrechnungszeitraums wirksam.</p></details>
+        <details><summary data-i18n="faq1q">Wie wird abgerechnet?</summary><p data-i18n="faq1a">Monatlich im Voraus je Nutzer, auf Wunsch jährlich mit 20 % Rabatt. Sie erhalten jeden Monat eine Rechnung mit ausgewiesener MwSt. an Ihre Rechnungs-E-Mail.</p></details>
+        <details><summary data-i18n="faq2q">Kann ich Nutzer später hinzufügen?</summary><p data-i18n="faq2a">Ja. Zusätzliche Nutzer werden anteilig bis zum Ende des laufenden Abrechnungszeitraums berechnet. Nicht mehr benötigte Lizenzen entfallen zum nächsten Abrechnungsdatum.</p></details>
+        <details><summary data-i18n="faq3q">Was sind KI-Credits?</summary><p data-i18n="faq3a">Jede KI-Aktion wie Freistellen, generatives Füllen oder Hochskalieren verbraucht Credits. Nicht genutzte Credits verfallen am Monatsende.</p></details>
+        <details><summary data-i18n="faq4q">Kann ich die Edition wechseln?</summary><p data-i18n="faq4a">Ein Upgrade gilt sofort und wird anteilig berechnet. Ein Downgrade wird zum Ende des laufenden Abrechnungszeitraums wirksam.</p></details>
       </div>
     </section>
   </main>
@@ -527,13 +536,13 @@ window.spendOnePrefill = window.readSpendOnePrefill();
       <div class="foot-cols">
         <div>
           <a class="logo logo-light" href="#" data-go="shop"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span>Demo-Software-<b>Tools</b></span></a>
-          <p>Software-Abos für Unternehmen, einfach online gebucht.</p>
+          <p data-i18n="footClaim">Software-Abos für Unternehmen, einfach online gebucht.</p>
         </div>
-        <div><h4>Produkt</h4><a href="#plans">Preise</a><a href="#compare">Funktionen</a><a href="#" onclick="return false">Sicherheit</a><a href="#" onclick="return false">Status</a></div>
-        <div><h4>Unternehmen</h4><a href="#" onclick="return false">Über uns</a><a href="#" onclick="return false">AGB</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Impressum</a></div>
-        <div><h4>Kontakt</h4><span>Demo-Software-Tools GmbH</span><span>Pixelweg 12, 60311 Frankfurt am Main</span><span>+49 69 123456-0</span><span>billing@demo-software-tools.de</span></div>
+        <div><h4 data-i18n="footProduct">Produkt</h4><a href="#plans"><span data-i18n="navPricing">Preise</span></a><a href="#compare"><span data-i18n="navFeatures">Funktionen</span></a><a href="#" onclick="return false"><span data-i18n="security">Sicherheit</span></a><a href="#" onclick="return false">Status</a></div>
+        <div><h4 data-i18n="footCompany">Unternehmen</h4><a href="#" onclick="return false"><span data-i18n="about">Über uns</span></a><a href="#" onclick="return false"><span data-i18n="terms">AGB</span></a><a href="#" onclick="return false"><span data-i18n="privacy">Datenschutz</span></a><a href="#" onclick="return false"><span data-i18n="imprint">Impressum</span></a></div>
+        <div><h4 data-i18n="contact">Kontakt</h4><span>Demo-Software-Tools GmbH</span><span>Pixelweg 12, 60311 Frankfurt am Main</span><span>+49 69 123456-0</span><span>billing@demo-software-tools.de</span></div>
       </div>
-      <div class="foot-bottom">Demo-Software-Tools ist ein fiktiver Demo-Shop. Alle Firmen- und Produktangaben dienen nur Präsentationszwecken.</div>
+      <div class="foot-bottom" data-i18n="footBottom">Demo-Software-Tools ist ein fiktiver Demo-Shop. Alle Firmen- und Produktangaben dienen nur Präsentationszwecken.</div>
     </div>
   </footer>
 </div>
@@ -543,109 +552,109 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   <header class="co-head">
     <div class="wrap">
       <a class="logo" href="#" data-go="shop"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span>Demo-Software-<b>Tools</b></span></a>
-      <div class="steps" aria-label="Fortschritt">
+      <div class="steps" aria-label="Fortschritt" data-i18n-aria="ariaProgress">
         <div class="step done"><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Edition</div>
         <span class="bar done"></span>
-        <div class="step now"><span class="n">2</span>Daten &amp; Zahlung</div>
+        <div class="step now"><span class="n">2</span><span data-i18n="stepData">Daten &amp; Zahlung</span></div>
         <span class="bar"></span>
-        <div class="step"><span class="n">3</span>Bestätigung</div>
+        <div class="step"><span class="n">3</span><span data-i18n="stepConfirm">Bestätigung</span></div>
       </div>
-      <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sichere Bestellung</span>
+      <div class="co-right"><span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="secure">Sichere Bestellung</span></span><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
     </div>
   </header>
 
   <main class="wrap">
     <div class="page-title">
-      <h1>Abo abschließen</h1>
-      <a href="#" data-go="shop">&lsaquo; Zurück zu den Editionen</a>
+      <h1 data-i18n="coTitle">Abo abschließen</h1>
+      <a href="#" data-go="shop" data-i18n="backToEditions">&lsaquo; Zurück zu den Editionen</a>
     </div>
 
-    <form class="co-main" id="checkout" autocomplete="off">
+    <form class="co-main" id="checkoutForm" autocomplete="off">
       <div>
         <div class="card">
-          <h2><span class="num">1</span>Firmendaten &amp; Rechnungsadresse</h2>
+          <h2><span class="num">1</span><span data-i18n="secCompany">Firmendaten &amp; Rechnungsadresse</span></h2>
           <div class="grid">
-            <div class="c5"><label class="f" for="company">Firmenname <b>*</b></label><input class="in" id="company" required></div>
-            <div class="c4"><label class="f" for="vatId">USt-IdNr.</label><input class="in" id="vatId"></div>
-            <div class="c3"><label class="f" for="poNumber">Bestellnummer</label><input class="in" id="poNumber"></div>
-            <div class="c2"><label class="f" for="salutation">Anrede</label><select id="salutation"><option>Frau</option><option>Herr</option><option>Divers</option></select></div>
-            <div class="c5"><label class="f" for="firstName">Vorname <b>*</b></label><input class="in" id="firstName" required></div>
-            <div class="c5"><label class="f" for="lastName">Nachname <b>*</b></label><input class="in" id="lastName" required></div>
-            <div class="c4"><label class="f" for="phone">Telefon</label><input class="in" id="phone" type="tel"></div>
-            <div class="c4"><label class="f" for="email">E-Mail <b>*</b></label><input class="in" id="email" type="email" required></div>
-            <div class="c4"><label class="f" for="invoiceEmail">Rechnungs-E-Mail (falls abweichend)</label><input class="in" id="invoiceEmail" type="email"></div>
-            <div class="c4"><label class="f" for="street">Straße und Hausnummer <b>*</b></label><input class="in" id="street" required></div>
-            <div class="c2"><label class="f" for="postcode">PLZ <b>*</b></label><input class="in" id="postcode" required></div>
-            <div class="c3"><label class="f" for="city">Ort <b>*</b></label><input class="in" id="city" required></div>
-            <div class="c3"><label class="f" for="country">Land <b>*</b></label><select id="country"><option>Deutschland</option><option>Österreich</option><option>Schweiz</option></select></div>
+            <div class="c5"><label class="f" for="company"><span data-i18n="lCompany">Firmenname</span> <b>*</b></label><input class="in" id="company" required></div>
+            <div class="c4"><label class="f" for="vatId" data-i18n="lVat">USt-IdNr.</label><input class="in" id="vatId"></div>
+            <div class="c3"><label class="f" for="poNumber" data-i18n="lPo">Bestellnummer</label><input class="in" id="poNumber"></div>
+            <div class="c2"><label class="f" for="salutation" data-i18n="lSal">Anrede</label><select id="salutation"><option value="ms">Frau</option><option value="mr">Herr</option><option value="mx">Divers</option></select></div>
+            <div class="c5"><label class="f" for="firstName"><span data-i18n="lFirst">Vorname</span> <b>*</b></label><input class="in" id="firstName" required></div>
+            <div class="c5"><label class="f" for="lastName"><span data-i18n="lLast">Nachname</span> <b>*</b></label><input class="in" id="lastName" required></div>
+            <div class="c4"><label class="f" for="phone" data-i18n="lPhone">Telefon</label><input class="in" id="phone" type="tel"></div>
+            <div class="c4"><label class="f" for="email"><span data-i18n="lEmail">E-Mail</span> <b>*</b></label><input class="in" id="email" type="email" required></div>
+            <div class="c4"><label class="f" for="invoiceEmail" data-i18n="lInvEmail">Rechnungs-E-Mail (falls abweichend)</label><input class="in" id="invoiceEmail" type="email"></div>
+            <div class="c4"><label class="f" for="street"><span data-i18n="lStreet">Straße und Hausnummer</span> <b>*</b></label><input class="in" id="street" required></div>
+            <div class="c2"><label class="f" for="postcode"><span data-i18n="lPostcode">PLZ</span> <b>*</b></label><input class="in" id="postcode" required></div>
+            <div class="c3"><label class="f" for="city"><span data-i18n="lCity">Ort</span> <b>*</b></label><input class="in" id="city" required></div>
+            <div class="c3"><label class="f" for="country"><span data-i18n="lCountry">Land</span> <b>*</b></label><select id="country"><option value="DE">Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option></select></div>
           </div>
         </div>
 
         <div class="card">
-          <h2><span class="num">2</span>Lizenzverwaltung</h2>
+          <h2><span class="num">2</span><span data-i18n="secLicense">Lizenzverwaltung</span></h2>
           <div class="grid">
-            <div class="c6"><label class="f" for="adminEmail">E-Mail der Lizenz-Administration <b>*</b></label><input class="in" id="adminEmail" type="email" required>
-              <div class="hint">Erhält die Einladung und verteilt die Lizenzen an das Team.</div></div>
+            <div class="c6"><label class="f" for="adminEmail"><span data-i18n="lAdmin">E-Mail der Lizenz-Administration</span> <b>*</b></label><input class="in" id="adminEmail" type="email" required>
+              <div class="hint" data-i18n="adminHint">Erhält die Einladung und verteilt die Lizenzen an das Team.</div></div>
           </div>
         </div>
 
         <div class="card">
-          <h2><span class="num">3</span>Zahlungsart</h2>
+          <h2><span class="num">3</span><span data-i18n="secPayment">Zahlungsart</span></h2>
           <div class="pay">
-            <label class="sel"><input type="radio" name="pay" value="card" checked>Kreditkarte
+            <label class="sel"><input type="radio" name="pay" value="card" checked><span data-i18n="creditCard">Kreditkarte</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></label>
           </div>
           <div id="payCard">
             <div class="grid">
-              <div class="c4"><label class="f" for="cardHolder">Karteninhaber <b>*</b></label><input class="in" id="cardHolder" required data-pay></div>
-              <div class="c4"><label class="f" for="cardNo">Kartennummer <b>*</b></label><input class="in" id="cardNo" required data-pay inputmode="numeric" maxlength="19"></div>
-              <div class="c2"><label class="f" for="expiry">Gültig bis <b>*</b></label><input class="in" id="expiry" required data-pay inputmode="numeric" maxlength="5"></div>
+              <div class="c4"><label class="f" for="cardHolder"><span data-i18n="lHolder">Karteninhaber</span> <b>*</b></label><input class="in" id="cardHolder" required data-pay></div>
+              <div class="c4"><label class="f" for="cardNo"><span data-i18n="lCardNo">Kartennummer</span> <b>*</b></label><input class="in" id="cardNo" required data-pay inputmode="numeric" maxlength="19"></div>
+              <div class="c2"><label class="f" for="expiry"><span data-i18n="lExpiry">Gültig bis</span> <b>*</b></label><input class="in" id="expiry" required data-pay inputmode="numeric" maxlength="5"></div>
               <div class="c2"><label class="f" for="cvc">CVC <b>*</b></label><input class="in" id="cvc" required data-pay inputmode="numeric" maxlength="4"></div>
             </div>
-            <div class="card-secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Die Karte wird für alle folgenden Abrechnungen dieses Abos belastet.</div>
+            <div class="card-secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="cardNote">Die Karte wird für alle folgenden Abrechnungen dieses Abos belastet.</span></div>
           </div>
         </div>
       </div>
 
       <aside class="card summary" aria-labelledby="sumTitle">
-        <h2 id="sumTitle">Ihr Abo</h2>
+        <h2 id="sumTitle" data-i18n="sumTitle">Ihr Abo</h2>
         <div class="sum-item">
           <div class="app-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
           <div><strong id="sumPlan">Demo AI Studio Professional</strong><small id="sumPer"></small></div>
-          <a href="#plans" data-go="plans">Ändern</a>
+          <a href="#plans" data-go="plans" data-i18n="change">Ändern</a>
         </div>
         <div class="sum-ctrl">
-          <span>Abrechnung</span>
-          <div class="seg" role="group" aria-label="Abrechnungszeitraum">
-            <button type="button" data-cycle="monthly" class="on" aria-pressed="true">Monatlich</button>
-            <button type="button" data-cycle="yearly" aria-pressed="false">Jährlich</button>
+          <span data-i18n="billing">Abrechnung</span>
+          <div class="seg" role="group" aria-label="Abrechnungszeitraum" data-i18n-aria="ariaCycle">
+            <button type="button" data-cycle="monthly" class="on" aria-pressed="true"><span data-i18n="monthly">Monatlich</span></button>
+            <button type="button" data-cycle="yearly" aria-pressed="false"><span data-i18n="yearly">Jährlich</span></button>
           </div>
         </div>
         <div class="sum-ctrl">
-          <span>Nutzer</span>
+          <span data-i18n="users">Nutzer</span>
           <span class="stepper">
-            <button type="button" data-step="-1" aria-label="Einen Nutzer weniger">&minus;</button>
-            <input type="number" id="seats2" min="1" max="250" value="1" inputmode="numeric" aria-label="Anzahl Nutzer">
-            <button type="button" data-step="1" aria-label="Einen Nutzer mehr">+</button>
+            <button type="button" data-step="-1" aria-label="Einen Nutzer weniger" data-i18n-aria="ariaLess">&minus;</button>
+            <input type="number" id="seats2" min="1" max="250" value="1" inputmode="numeric" aria-label="Anzahl Nutzer" data-i18n-aria="ariaSeats">
+            <button type="button" data-step="1" aria-label="Einen Nutzer mehr" data-i18n-aria="ariaMore">+</button>
           </span>
         </div>
         <div class="row"><span id="lineLabel"></span><span id="lineAmt"></span></div>
-        <div class="row" id="discRow" hidden><span>Rabatt jährliche Zahlung</span><span id="discAmt"></span></div>
-        <div class="row total"><span>Netto</span><span id="sumNet"></span></div>
-        <div class="row"><span>MwSt. (19 %)</span><span id="sumVat"></span></div>
-        <div class="row big"><span>Heute fällig</span><span id="sumGross"></span></div>
+        <div class="row" id="discRow" hidden><span data-i18n="discount">Rabatt jährliche Zahlung</span><span id="discAmt"></span></div>
+        <div class="row total"><span data-i18n="net">Netto</span><span id="sumNet"></span></div>
+        <div class="row"><span data-i18n="vat">MwSt. (19 %)</span><span id="sumVat"></span></div>
+        <div class="row big"><span data-i18n="dueToday">Heute fällig</span><span id="sumGross"></span></div>
         <div class="renew" id="renewText"></div>
 
-        <label class="check"><input type="checkbox" required><span>Ich akzeptiere die <a href="#" onclick="return false">AGB</a> und die <a href="#" onclick="return false">Datenschutzhinweise</a>. Das Abo verlängert sich automatisch und ist zum Ende des Abrechnungszeitraums kündbar.</span></label>
-        <button class="btn btn-primary" type="submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Zahlungspflichtig abonnieren</button>
+        <label class="check"><input type="checkbox" required><span data-i18n="accept">Ich akzeptiere die <a href="#" onclick="return false">AGB</a> und die <a href="#" onclick="return false">Datenschutzhinweise</a>. Das Abo verlängert sich automatisch und ist zum Ende des Abrechnungszeitraums kündbar.</span></label>
+        <button class="btn btn-primary" type="submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="submit">Zahlungspflichtig abonnieren</span></button>
         <div class="spendone-note" id="spendoneNote" hidden></div>
-        <p class="legal">Demo-Shop: Es werden keine Daten gespeichert oder übertragen.</p>
+        <p class="legal" data-i18n="legal">Demo-Shop: Es werden keine Daten gespeichert oder übertragen.</p>
       </aside>
     </form>
   </main>
 
   <footer class="co-foot">
-    © Demo-Software-Tools GmbH <a href="#" onclick="return false">AGB</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Impressum</a>
+    © Demo-Software-Tools GmbH <a href="#" onclick="return false"><span data-i18n="terms">AGB</span></a><a href="#" onclick="return false"><span data-i18n="privacy">Datenschutz</span></a><a href="#" onclick="return false"><span data-i18n="imprint">Impressum</span></a>
   </footer>
 </div>
 
@@ -654,134 +663,330 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   <header class="co-head">
     <div class="wrap">
       <a class="logo" href="#" data-go="shop"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span>Demo-Software-<b>Tools</b></span></a>
-      <div class="steps" aria-label="Fortschritt">
+      <div class="steps" aria-label="Fortschritt" data-i18n-aria="ariaProgress">
         <div class="step done"><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Edition</div>
         <span class="bar done"></span>
-        <div class="step done"><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Daten &amp; Zahlung</div>
+        <div class="step done"><span class="n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span data-i18n="stepData">Daten &amp; Zahlung</span></div>
         <span class="bar done"></span>
-        <div class="step now"><span class="n">3</span>Bestätigung</div>
+        <div class="step now"><span class="n">3</span><span data-i18n="stepConfirm">Bestätigung</span></div>
       </div>
-      <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sichere Bestellung</span>
+      <div class="co-right"><span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="secure">Sichere Bestellung</span></span><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="conf-hero">
       <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
-      <h1>Vielen Dank, Ihr Abo ist aktiv</h1>
+      <h1 data-i18n="confTitle">Vielen Dank, Ihr Abo ist aktiv</h1>
       <p id="confIntro">Ihre Bestellung ist bei uns eingegangen. Eine Bestätigung erhalten Sie per E-Mail.</p>
-      <div class="order-no" id="orderNoPill" hidden>Abo-Nummer <b id="orderNo"></b></div>
+      <div class="order-no" id="orderNoPill" hidden><span data-i18n="subNo">Abo-Nummer</span> <b id="orderNo"></b></div>
     </section>
 
     <div class="conf-main" id="confDetails" hidden>
       <div>
         <div class="card">
-          <h2>Ihr Abonnement</h2>
+          <h2 data-i18n="yourSubscription">Ihr Abonnement</h2>
           <div class="sum-item">
             <div class="app-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
             <div><strong id="cPlan"></strong><small id="cSpec"></small></div>
           </div>
-          <div class="row"><span>Netto</span><span id="cNet"></span></div>
-          <div class="row"><span>MwSt. (19 %)</span><span id="cVat"></span></div>
-          <div class="row big" style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><span>Heute berechnet</span><span id="cGross"></span></div>
+          <div class="row"><span data-i18n="net">Netto</span><span id="cNet"></span></div>
+          <div class="row"><span data-i18n="vat">MwSt. (19 %)</span><span id="cVat"></span></div>
+          <div class="row big" style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><span data-i18n="chargedToday">Heute berechnet</span><span id="cGross"></span></div>
           <div class="renew" id="cRenew"></div>
         </div>
 
         <div class="card">
-          <h2>So geht es weiter</h2>
+          <h2 data-i18n="nextSteps">So geht es weiter</h2>
           <ol class="next-steps">
             <li><span id="cInvite">Die Lizenz-Administration erhält eine Einladung per E-Mail.</span></li>
-            <li><span>Im Arbeitsbereich die Lizenzen an das Team verteilen.</span></li>
-            <li><span>Die Rechnung kommt als PDF an <b id="cInvoiceMail"></b>.</span></li>
+            <li><span data-i18n="nextStep2">Im Arbeitsbereich die Lizenzen an das Team verteilen.</span></li>
+            <li><span id="cInvoiceLine"></span></li>
           </ol>
         </div>
 
         <div class="card">
           <div class="cols">
-            <div class="block"><h3>Rechnungsadresse</h3><p id="cAddress"></p></div>
-            <div class="block"><h3>Kontakt</h3><p id="cContact"></p></div>
+            <div class="block"><h3 data-i18n="billingAddress">Rechnungsadresse</h3><p id="cAddress"></p></div>
+            <div class="block"><h3 data-i18n="contact">Kontakt</h3><p id="cContact"></p></div>
           </div>
         </div>
       </div>
 
       <aside>
         <div class="card">
-          <h2>Vertragsdetails</h2>
+          <h2 data-i18n="contractDetails">Vertragsdetails</h2>
           <dl class="facts" id="cFacts"></dl>
         </div>
         <div class="actions-row">
-          <button class="btn btn-outline" type="button" onclick="window.print()">Drucken</button>
-          <a class="btn btn-primary" href="#" data-go="shop">Zur Startseite</a>
+          <button class="btn btn-outline" type="button" onclick="window.print()" data-i18n="print">Drucken</button>
+          <a class="btn btn-primary" href="#" data-go="shop" data-i18n="toHome">Zur Startseite</a>
         </div>
       </aside>
     </div>
 
     <div id="confEmpty" style="text-align:center">
-      <a class="btn btn-primary" href="#" data-go="shop" style="display:inline-flex;width:auto;padding:12px 28px">Zu den Editionen</a>
+      <a class="btn btn-primary" href="#" data-go="shop" style="display:inline-flex;width:auto;padding:12px 28px" data-i18n="toEditions">Zu den Editionen</a>
     </div>
-    <p class="legal" style="text-align:center;margin-top:22px">Demo-Shop: Es werden keine Daten gespeichert oder übertragen.</p>
+    <p class="legal" style="text-align:center;margin-top:22px" data-i18n="legal">Demo-Shop: Es werden keine Daten gespeichert oder übertragen.</p>
   </main>
 
   <footer class="co-foot">
-    © Demo-Software-Tools GmbH <a href="#" onclick="return false">AGB</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Impressum</a>
+    © Demo-Software-Tools GmbH <a href="#" onclick="return false"><span data-i18n="terms">AGB</span></a><a href="#" onclick="return false"><span data-i18n="privacy">Datenschutz</span></a><a href="#" onclick="return false"><span data-i18n="imprint">Impressum</span></a>
   </footer>
 </div>
 
 <script>
-  // ---------- Catalogue ----------
-  const PLANS = {
-    basic: {
-      name: "Basic", sku: "DST-DAI-BAS", monthly: 14.90, yearly: 11.90, min: 1,
-      for: "Für Einzelpersonen und kleine Teams, die regelmäßig Bilder aufbereiten.",
-      features: ["100 KI-Credits pro Nutzer und Monat", "Freistellen und Retusche", "Export bis 4K", "50 GB Cloud-Speicher", "Support per E-Mail"],
+  // ---------- Translations (German / English) ----------
+  const T = {
+    de: {
+      // static markup
+      util1: "Software für Unternehmen. <b>Monatlich kündbar.</b>",
+      util2: "Hosting in der EU, DSGVO-konform",
+      navPricing: "Preise", navFeatures: "Funktionen", navFaq: "Häufige Fragen",
+      signIn: "Anmelden", contactSales: "Vertrieb kontaktieren",
+      eyebrow: "KI-Bildbearbeitung im Browser",
+      lead: "Bilder freistellen, retuschieren und mit einem Satz verändern. Für Marketing, E-Commerce und Agenturen, mit zentraler Lizenzverwaltung für das ganze Team.",
+      fact1: "Sofort startklar", fact2: "Rechnung mit ausgewiesener MwSt.", fact3: "Nutzer jederzeit anpassbar",
+      fileName: "Kampagne_Herbst.jpg", before: "Vorher", after: "Nachher",
+      prompt: "Farben wie zur goldenen Stunde, Himmel kräftiger", apply: "Anwenden",
+      plansTitle: "Edition wählen", plansSub: "Alle Preise je Nutzer und Monat, zzgl. MwSt.",
+      monthly: "Monatlich", yearly: "Jährlich", users: "Nutzer",
+      trust1: "Server in Frankfurt am Main", trust2: "Zahlung per Kreditkarte", trust3: "Kündigung jederzeit zum Monatsende",
+      compareTitle: "Editionen im Vergleich", feature: "Funktion", faqTitle: "Häufige Fragen",
+      faq1q: "Wie wird abgerechnet?",
+      faq1a: "Monatlich im Voraus je Nutzer, auf Wunsch jährlich mit 20 % Rabatt. Sie erhalten jeden Monat eine Rechnung mit ausgewiesener MwSt. an Ihre Rechnungs-E-Mail.",
+      faq2q: "Kann ich Nutzer später hinzufügen?",
+      faq2a: "Ja. Zusätzliche Nutzer werden anteilig bis zum Ende des laufenden Abrechnungszeitraums berechnet. Nicht mehr benötigte Lizenzen entfallen zum nächsten Abrechnungsdatum.",
+      faq3q: "Was sind KI-Credits?",
+      faq3a: "Jede KI-Aktion wie Freistellen, generatives Füllen oder Hochskalieren verbraucht Credits. Nicht genutzte Credits verfallen am Monatsende.",
+      faq4q: "Kann ich die Edition wechseln?",
+      faq4a: "Ein Upgrade gilt sofort und wird anteilig berechnet. Ein Downgrade wird zum Ende des laufenden Abrechnungszeitraums wirksam.",
+      footClaim: "Software-Abos für Unternehmen, einfach online gebucht.",
+      footProduct: "Produkt", security: "Sicherheit", footCompany: "Unternehmen", about: "Über uns",
+      terms: "AGB", privacy: "Datenschutz", imprint: "Impressum", contact: "Kontakt",
+      footBottom: "Demo-Software-Tools ist ein fiktiver Demo-Shop. Alle Firmen- und Produktangaben dienen nur Präsentationszwecken.",
+      stepData: "Daten &amp; Zahlung", stepConfirm: "Bestätigung", secure: "Sichere Bestellung",
+      coTitle: "Abo abschließen", backToEditions: "&lsaquo; Zurück zu den Editionen",
+      secCompany: "Firmendaten &amp; Rechnungsadresse",
+      lCompany: "Firmenname", lVat: "USt-IdNr.", lPo: "Bestellnummer", lSal: "Anrede", lFirst: "Vorname", lLast: "Nachname",
+      lPhone: "Telefon", lEmail: "E-Mail", lInvEmail: "Rechnungs-E-Mail (falls abweichend)", lStreet: "Straße und Hausnummer",
+      lPostcode: "PLZ", lCity: "Ort", lCountry: "Land",
+      secLicense: "Lizenzverwaltung", lAdmin: "E-Mail der Lizenz-Administration",
+      adminHint: "Erhält die Einladung und verteilt die Lizenzen an das Team.",
+      secPayment: "Zahlungsart", creditCard: "Kreditkarte", lHolder: "Karteninhaber", lCardNo: "Kartennummer", lExpiry: "Gültig bis",
+      cardNote: "Die Karte wird für alle folgenden Abrechnungen dieses Abos belastet.",
+      sumTitle: "Ihr Abo", change: "Ändern", billing: "Abrechnung", discount: "Rabatt jährliche Zahlung",
+      net: "Netto", vat: "MwSt. (19 %)", dueToday: "Heute fällig",
+      accept: 'Ich akzeptiere die <a href="#" onclick="return false">AGB</a> und die <a href="#" onclick="return false">Datenschutzhinweise</a>. Das Abo verlängert sich automatisch und ist zum Ende des Abrechnungszeitraums kündbar.',
+      submit: "Zahlungspflichtig abonnieren",
+      legal: "Demo-Shop: Es werden keine Daten gespeichert oder übertragen.",
+      confTitle: "Vielen Dank, Ihr Abo ist aktiv", subNo: "Abo-Nummer", yourSubscription: "Ihr Abonnement",
+      chargedToday: "Heute berechnet", nextSteps: "So geht es weiter",
+      nextStep2: "Im Arbeitsbereich die Lizenzen an das Team verteilen.",
+      billingAddress: "Rechnungsadresse", contractDetails: "Vertragsdetails",
+      print: "Drucken", toHome: "Zur Startseite", toEditions: "Zu den Editionen",
+      // aria labels
+      ariaHome: "Demo-Software-Tools Startseite", ariaNav: "Hauptnavigation",
+      ariaEditor: "Vorschau des Editors mit Vorher-Nachher-Vergleich", ariaSplit: "Vorher-Nachher-Vergleich verschieben",
+      ariaCycle: "Abrechnungszeitraum", ariaLess: "Einen Nutzer weniger", ariaMore: "Einen Nutzer mehr",
+      ariaSeats: "Anzahl Nutzer", ariaProgress: "Fortschritt", included: "enthalten", notIncluded: "nicht enthalten",
+      // dynamic texts
+      titleShop: "Demo AI Studio: Preise und Editionen | Demo-Software-Tools",
+      titleCheckout: "Kasse | Demo-Software-Tools",
+      titleConfirm: "Bestellbestätigung | Demo-Software-Tools",
+      popular: "Beliebteste Wahl", perUserMonth: "je Nutzer<br>und Monat",
+      wasYearly: old => `<s>${old}</s> bei jährlicher Zahlung`, noteMonthly: "zzgl. MwSt., monatlich kündbar",
+      seatsN: n => `${n} Nutzer`,
+      cardTotal: (n, amt, yearly) => `${n} Nutzer: <b>${amt}</b> ${yearly ? "pro Jahr" : "pro Monat"} netto`,
+      buyNow: "Jetzt kaufen", minSeats: n => `Ab ${n} Nutzern`,
+      periodAdv: yearly => yearly ? "jährlich" : "monatlich",
+      sumPer: (unit, yearly, min) => `${unit} je Nutzer und Monat, ${yearly ? "jährlich" : "monatlich"} abgerechnet` + (min > 1 ? `, ab ${min} Nutzern` : ""),
+      months: n => n === 1 ? "Monat" : "Monate",
+      renew: (amt, yearly, date) => `Danach ${amt} ${yearly ? "jährlich" : "monatlich"} ab ${date}. Kündbar zum Ende des Abrechnungszeitraums.`,
+      spendoneImported: no => `Bestelldaten aus SpendOne übernommen${no ? ` (${no})` : ""}.`,
+      spendoneItems: "Artikel: ", spendoneTotal: "Gesamt laut SpendOne: ",
+      confEmpty: "Es liegt keine aktuelle Bestellung vor. Wählen Sie eine Edition, um ein Abo abzuschließen.",
+      confIntro: mail => `Wir haben die Bestätigung an ${mail} gesendet. Ihr Team kann sofort loslegen.`,
+      confSpec: (n, unit, yearly) => `${n} Nutzer, ${unit} je Nutzer und Monat, ${yearly ? "jährliche" : "monatliche"} Abrechnung`,
+      confRenew: (date, amt) => `Nächste Abrechnung am ${date} über ${amt}. Kündbar zum Ende des Abrechnungszeitraums.`,
+      confInvite: mail => `${mail} erhält eine Einladung zur Lizenzverwaltung.`,
+      confInvoice: ["Die Rechnung kommt als PDF an ", "."],
+      vatIdLine: id => `USt-IdNr. ${id}`,
+      fSubNo: "Abo-Nummer", fPo: "Ihre Bestellnummer", fSku: "Artikelnummer", fStart: "Vertragsbeginn",
+      fLicenses: "Lizenzen", fBilling: "Abrechnung", fNext: "Nächste Abrechnung", fPayment: "Zahlungsart",
+      billingAdv: yearly => yearly ? "Jährlich im Voraus" : "Monatlich im Voraus",
+      salutations: { ms: "Frau", mr: "Herr", mx: "Divers" },
+      countries: { DE: "Deutschland", AT: "Österreich", CH: "Schweiz" },
+      plans: {
+        basic: { for: "Für Einzelpersonen und kleine Teams, die regelmäßig Bilder aufbereiten.",
+          features: ["100 KI-Credits pro Nutzer und Monat", "Freistellen und Retusche", "Export bis 4K", "50 GB Cloud-Speicher", "Support per E-Mail"] },
+        pro: { for: "Für Marketing- und Kreativteams mit hohem Bildvolumen.", head: "Alles aus Basic, plus:",
+          features: ["1.000 KI-Credits pro Nutzer und Monat", "Generatives Füllen und Erweitern", "Stapelverarbeitung", "Gemeinsame Markenvorlagen", "Export bis 8K, 1 TB Speicher"] },
+        enterprise: { for: "Für Unternehmen mit zentraler Verwaltung und Sicherheitsanforderungen.", head: "Alles aus Professional, plus:",
+          features: ["Unbegrenzte KI-Credits (Fair Use)", "Single Sign-on (SAML, Entra ID)", "Rollen, Freigaben und Audit-Log", "Auftragsverarbeitungsvertrag", "Persönliche Ansprechperson, SLA 99,9 %"] },
+      },
+      compare: [
+        ["KI-Funktionen"],
+        ["KI-Credits pro Nutzer und Monat", "100", "1.000", "Unbegrenzt"],
+        ["Freistellen, Retusche, Farbanpassung", true, true, true],
+        ["Generatives Füllen und Erweitern", false, true, true],
+        ["Hochskalieren", "bis 4K", "bis 8K", "bis 8K"],
+        ["Zusammenarbeit"],
+        ["Cloud-Speicher", "50 GB", "1 TB", "Unbegrenzt"],
+        ["Gemeinsame Markenvorlagen", false, true, true],
+        ["Stapelverarbeitung", false, true, true],
+        ["Verwaltung und Sicherheit"],
+        ["Zentrale Lizenzverwaltung", true, true, true],
+        ["Single Sign-on", false, false, true],
+        ["Audit-Log und Rollen", false, false, true],
+        ["Support", "E-Mail", "E-Mail und Chat", "Persönlich, SLA"],
+      ],
     },
-    pro: {
-      name: "Professional", sku: "DST-DAI-PRO", monthly: 29.90, yearly: 23.90, min: 1, featured: true,
-      for: "Für Marketing- und Kreativteams mit hohem Bildvolumen.",
-      head: "Alles aus Basic, plus:",
-      features: ["1.000 KI-Credits pro Nutzer und Monat", "Generatives Füllen und Erweitern", "Stapelverarbeitung", "Gemeinsame Markenvorlagen", "Export bis 8K, 1 TB Speicher"],
-    },
-    enterprise: {
-      name: "Enterprise", sku: "DST-DAI-ENT", monthly: 54.90, yearly: 43.90, min: 5,
-      for: "Für Unternehmen mit zentraler Verwaltung und Sicherheitsanforderungen.",
-      head: "Alles aus Professional, plus:",
-      features: ["Unbegrenzte KI-Credits (Fair Use)", "Single Sign-on (SAML, Entra ID)", "Rollen, Freigaben und Audit-Log", "Auftragsverarbeitungsvertrag", "Persönliche Ansprechperson, SLA 99,9 %"],
+    en: {
+      util1: "Software for businesses. <b>Cancel monthly.</b>",
+      util2: "Hosted in the EU, GDPR compliant",
+      navPricing: "Pricing", navFeatures: "Features", navFaq: "FAQ",
+      signIn: "Sign in", contactSales: "Contact sales",
+      eyebrow: "AI image editing in your browser",
+      lead: "Remove backgrounds, retouch and transform images with a single sentence. For marketing, e-commerce and agencies, with central license management for the whole team.",
+      fact1: "Ready to use instantly", fact2: "Invoices with VAT shown", fact3: "Adjust users at any time",
+      fileName: "Campaign_Autumn.jpg", before: "Before", after: "After",
+      prompt: "Golden hour colors, more vivid sky", apply: "Apply",
+      plansTitle: "Choose your edition", plansSub: "All prices per user per month, excl. VAT.",
+      monthly: "Monthly", yearly: "Yearly", users: "Users",
+      trust1: "Servers in Frankfurt, Germany", trust2: "Payment by credit card", trust3: "Cancel anytime at the end of the month",
+      compareTitle: "Compare editions", feature: "Feature", faqTitle: "Frequently asked questions",
+      faq1q: "How does billing work?",
+      faq1a: "Monthly in advance per user, or annually with a 20% discount if you prefer. You receive an invoice with VAT shown every month at your billing email address.",
+      faq2q: "Can I add users later?",
+      faq2a: "Yes. Additional users are charged pro rata until the end of the current billing period. Licenses you no longer need are removed at the next billing date.",
+      faq3q: "What are AI credits?",
+      faq3a: "Every AI action, such as background removal, generative fill or upscaling, uses credits. Unused credits expire at the end of the month.",
+      faq4q: "Can I switch editions?",
+      faq4a: "An upgrade takes effect immediately and is charged pro rata. A downgrade takes effect at the end of the current billing period.",
+      footClaim: "Software subscriptions for businesses, easily booked online.",
+      footProduct: "Product", security: "Security", footCompany: "Company", about: "About us",
+      terms: "Terms", privacy: "Privacy", imprint: "Legal notice", contact: "Contact",
+      footBottom: "Demo-Software-Tools is a fictional demo shop. All company and product details are for presentation purposes only.",
+      stepData: "Details &amp; payment", stepConfirm: "Confirmation", secure: "Secure checkout",
+      coTitle: "Complete your subscription", backToEditions: "&lsaquo; Back to editions",
+      secCompany: "Company details &amp; billing address",
+      lCompany: "Company name", lVat: "VAT ID", lPo: "PO number", lSal: "Title", lFirst: "First name", lLast: "Last name",
+      lPhone: "Phone", lEmail: "Email", lInvEmail: "Billing email (if different)", lStreet: "Street and number",
+      lPostcode: "Postcode", lCity: "City", lCountry: "Country",
+      secLicense: "License management", lAdmin: "License administrator email",
+      adminHint: "Receives the invitation and assigns the licenses to the team.",
+      secPayment: "Payment method", creditCard: "Credit card", lHolder: "Cardholder", lCardNo: "Card number", lExpiry: "Expiry date",
+      cardNote: "This card will be charged for all future billing of this subscription.",
+      sumTitle: "Your subscription", change: "Change", billing: "Billing", discount: "Annual billing discount",
+      net: "Net", vat: "VAT (19%)", dueToday: "Due today",
+      accept: 'I accept the <a href="#" onclick="return false">Terms and Conditions</a> and the <a href="#" onclick="return false">Privacy Policy</a>. The subscription renews automatically and can be canceled at the end of the billing period.',
+      submit: "Subscribe and pay",
+      legal: "Demo shop: no data is stored or transmitted.",
+      confTitle: "Thank you, your subscription is active", subNo: "Subscription no.", yourSubscription: "Your subscription",
+      chargedToday: "Charged today", nextSteps: "Next steps",
+      nextStep2: "Assign the licenses to your team in the workspace.",
+      billingAddress: "Billing address", contractDetails: "Contract details",
+      print: "Print", toHome: "Back to home", toEditions: "View editions",
+      ariaHome: "Demo-Software-Tools home", ariaNav: "Main navigation",
+      ariaEditor: "Editor preview with before and after comparison", ariaSplit: "Move the before and after comparison",
+      ariaCycle: "Billing period", ariaLess: "Remove one user", ariaMore: "Add one user",
+      ariaSeats: "Number of users", ariaProgress: "Progress", included: "included", notIncluded: "not included",
+      titleShop: "Demo AI Studio: Pricing and editions | Demo-Software-Tools",
+      titleCheckout: "Checkout | Demo-Software-Tools",
+      titleConfirm: "Order confirmation | Demo-Software-Tools",
+      popular: "Most popular", perUserMonth: "per user<br>per month",
+      wasYearly: old => `<s>${old}</s> billed annually`, noteMonthly: "excl. VAT, cancel monthly",
+      seatsN: n => `${n} ${n === 1 ? "user" : "users"}`,
+      cardTotal: (n, amt, yearly) => `${n} ${n === 1 ? "user" : "users"}: <b>${amt}</b> net ${yearly ? "per year" : "per month"}`,
+      buyNow: "Buy now", minSeats: n => `From ${n} users`,
+      periodAdv: yearly => yearly ? "annually" : "monthly",
+      sumPer: (unit, yearly, min) => `${unit} per user per month, billed ${yearly ? "annually" : "monthly"}` + (min > 1 ? `, from ${min} users` : ""),
+      months: n => n === 1 ? "month" : "months",
+      renew: (amt, yearly, date) => `Then ${amt} ${yearly ? "annually" : "monthly"} from ${date}. Cancel at the end of the billing period.`,
+      spendoneImported: no => `Order data imported from SpendOne${no ? ` (${no})` : ""}.`,
+      spendoneItems: "Items: ", spendoneTotal: "Total according to SpendOne: ",
+      confEmpty: "There is no current order. Choose an edition to start a subscription.",
+      confIntro: mail => `We have sent the confirmation to ${mail}. Your team can get started right away.`,
+      confSpec: (n, unit, yearly) => `${n} ${n === 1 ? "user" : "users"}, ${unit} per user per month, ${yearly ? "annual" : "monthly"} billing`,
+      confRenew: (date, amt) => `Next billing on ${date} for ${amt}. Cancel at the end of the billing period.`,
+      confInvite: mail => `${mail} will receive an invitation to license management.`,
+      confInvoice: ["The invoice will be sent as a PDF to ", "."],
+      vatIdLine: id => `VAT ID ${id}`,
+      fSubNo: "Subscription no.", fPo: "Your PO number", fSku: "Item number", fStart: "Start date",
+      fLicenses: "Licenses", fBilling: "Billing", fNext: "Next billing", fPayment: "Payment method",
+      billingAdv: yearly => yearly ? "Annually in advance" : "Monthly in advance",
+      salutations: { ms: "Ms", mr: "Mr", mx: "Mx" },
+      countries: { DE: "Germany", AT: "Austria", CH: "Switzerland" },
+      plans: {
+        basic: { for: "For individuals and small teams who edit images regularly.",
+          features: ["100 AI credits per user per month", "Background removal and retouching", "Export up to 4K", "50 GB cloud storage", "Email support"] },
+        pro: { for: "For marketing and creative teams with high image volumes.", head: "Everything in Basic, plus:",
+          features: ["1,000 AI credits per user per month", "Generative fill and expand", "Batch processing", "Shared brand templates", "Export up to 8K, 1 TB storage"] },
+        enterprise: { for: "For companies with central administration and security requirements.", head: "Everything in Professional, plus:",
+          features: ["Unlimited AI credits (fair use)", "Single sign-on (SAML, Entra ID)", "Roles, approvals and audit log", "Data processing agreement", "Dedicated contact person, 99.9% SLA"] },
+      },
+      compare: [
+        ["AI features"],
+        ["AI credits per user per month", "100", "1,000", "Unlimited"],
+        ["Background removal, retouching, color correction", true, true, true],
+        ["Generative fill and expand", false, true, true],
+        ["Upscaling", "up to 4K", "up to 8K", "up to 8K"],
+        ["Collaboration"],
+        ["Cloud storage", "50 GB", "1 TB", "Unlimited"],
+        ["Shared brand templates", false, true, true],
+        ["Batch processing", false, true, true],
+        ["Administration and security"],
+        ["Central license management", true, true, true],
+        ["Single sign-on", false, false, true],
+        ["Audit log and roles", false, false, true],
+        ["Support", "Email", "Email and chat", "Dedicated, SLA"],
+      ],
     },
   };
-  const COMPARE = [
-    ["KI-Funktionen"],
-    ["KI-Credits pro Nutzer und Monat", "100", "1.000", "Unbegrenzt"],
-    ["Freistellen, Retusche, Farbanpassung", true, true, true],
-    ["Generatives Füllen und Erweitern", false, true, true],
-    ["Hochskalieren", "bis 4K", "bis 8K", "bis 8K"],
-    ["Zusammenarbeit"],
-    ["Cloud-Speicher", "50 GB", "1 TB", "Unbegrenzt"],
-    ["Gemeinsame Markenvorlagen", false, true, true],
-    ["Stapelverarbeitung", false, true, true],
-    ["Verwaltung und Sicherheit"],
-    ["Zentrale Lizenzverwaltung", true, true, true],
-    ["Single Sign-on", false, false, true],
-    ["Audit-Log und Rollen", false, false, true],
-    ["Support", "E-Mail", "E-Mail und Chat", "Persönlich, SLA"],
-  ];
+
+  // Language: ?lang=en in the link wins, then the choice made in this tab, else German
+  let lang = "de";
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    const stored = sessionStorage.getItem("dstLang");
+    if (q === "de" || q === "en") lang = q; else if (stored === "de" || stored === "en") lang = stored;
+  } catch {}
+  const L = () => T[lang];
+
+  // ---------- Catalogue ----------
+  const PLANS = {
+    basic: { name: "Basic", sku: "DST-DAI-BAS", monthly: 14.90, yearly: 11.90, min: 1 },
+    pro: { name: "Professional", sku: "DST-DAI-PRO", monthly: 29.90, yearly: 23.90, min: 1, featured: true },
+    enterprise: { name: "Enterprise", sku: "DST-DAI-ENT", monthly: 54.90, yearly: 43.90, min: 5 },
+  };
   const VAT = 0.19;
   const MAX_SEATS = 250;
 
   const $ = id => document.getElementById(id);
-  const eur = n => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const eurEn = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+  const eur = n => lang === "en" ? eurEn.format(n)
+    : n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const round2 = n => Math.round(n * 100) / 100;
-  const fmtDate = d => d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const fmtDate = d => lang === "en"
+    ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : new Date(d).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
   const CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
   const DASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg>';
 
   // ---------- Cart state (kept for this tab) ----------
   let cart = { plan: "pro", seats: 1, cycle: "monthly" };
   try { cart = Object.assign(cart, JSON.parse(sessionStorage.getItem("dstCart") || "{}")); } catch {}
-  // Edition pages (/basic/, /professional/, /enterprise/) preselect their edition
+  // Edition pages (/basic/, /professional/, /enterprise/) preselect their edition and keep their own title
   const FIXED_PLAN = document.querySelector('meta[name="dst-plan"]')?.content;
-  if (PLANS[FIXED_PLAN]) cart.plan = FIXED_PLAN;
+  if (PLANS[FIXED_PLAN]) {
+    cart.plan = FIXED_PLAN;
+    T.de.titleShop = T.en.titleShop = document.title;
+    T.de.util1 = "Demo-Software-Tools GmbH. <b>Monatlich kündbar.</b>";
+    T.en.util1 = "Demo-Software-Tools GmbH. <b>Cancel monthly.</b>";
+  }
   if (!PLANS[cart.plan]) cart.plan = "pro";
-  const SHOP_TITLE = document.title;
   const saveCart = () => { try { sessionStorage.setItem("dstCart", JSON.stringify(cart)); } catch {} };
 
   function clampSeats(n, plan) {
@@ -808,42 +1013,45 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   function renderPlans() {
     const box = $("planCards");
     box.textContent = "";
+    const yearly = cart.cycle === "yearly";
     Object.entries(PLANS).forEach(([key, p]) => {
+      const tx = L().plans[key];
       const seats = Math.max(cart.seats, p.min);
       const q = quote(key, seats, cart.cycle);
       const el = document.createElement("article");
       el.className = "plan" + (p.featured ? " featured" : "");
       el.innerHTML = `
-        ${p.featured ? '<span class="badge">Beliebteste Wahl</span>' : ""}
+        ${p.featured ? `<span class="badge">${L().popular}</span>` : ""}
         <h3>${p.name}</h3>
-        <p class="for">${p.for}</p>
-        <div class="price"><span class="amt">${eur(p[cart.cycle]).replace(" €", "")} €</span><span class="per">je Nutzer<br>und Monat</span></div>
-        <div class="was">${cart.cycle === "yearly" ? `<s>${eur(p.monthly)}</s> bei jährlicher Zahlung` : "zzgl. MwSt., monatlich kündbar"}</div>
-        <div class="total">${seats} Nutzer: <b>${eur(q.net)}</b> ${cart.cycle === "yearly" ? "pro Jahr" : "pro Monat"} netto</div>
-        <button class="btn ${p.featured ? "btn-primary" : "btn-outline"}" type="button" data-buy="${key}">Jetzt kaufen</button>
-        ${p.min > 1 ? `<div class="min-note">Ab ${p.min} Nutzern</div>` : ""}
-        <ul>${p.head ? `<li class="head">${p.head}</li>` : ""}${p.features.map(f => `<li>${CHECK}<span>${f}</span></li>`).join("")}</ul>`;
+        <p class="for">${tx.for}</p>
+        <div class="price"><span class="amt">${eur(p[cart.cycle])}</span><span class="per">${L().perUserMonth}</span></div>
+        <div class="was">${yearly ? L().wasYearly(eur(p.monthly)) : L().noteMonthly}</div>
+        <div class="total">${L().cardTotal(seats, eur(q.net), yearly)}</div>
+        <button class="btn ${p.featured ? "btn-primary" : "btn-outline"}" type="button" data-buy="${key}">${L().buyNow}</button>
+        ${p.min > 1 ? `<div class="min-note">${L().minSeats(p.min)}</div>` : ""}
+        <ul>${tx.head ? `<li class="head">${tx.head}</li>` : ""}${tx.features.map(f => `<li>${CHECK}<span>${f}</span></li>`).join("")}</ul>`;
       box.appendChild(el);
     });
     box.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
       cart.plan = b.dataset.buy;
       cart.seats = clampSeats(cart.seats, cart.plan);
       saveCart();
-      go("kasse");
+      go("checkout");
     }));
   }
 
   function renderCompare() {
     const tb = $("compareBody");
-    COMPARE.forEach(r => {
+    tb.textContent = "";
+    L().compare.forEach(r => {
       const tr = document.createElement("tr");
       if (r.length === 1) { tr.className = "grp"; tr.innerHTML = `<td colspan="4">${r[0]}</td>`; }
       else {
         tr.innerHTML = r.map((v, i) => {
           const cls = i === 2 ? ' class="hl"' : "";
           if (i === 0) return `<td>${v}</td>`;
-          if (v === true) return `<td${cls}><span class="yes" aria-label="enthalten">${CHECK}</span></td>`;
-          if (v === false) return `<td${cls}><span class="no" aria-label="nicht enthalten">${DASH}</span></td>`;
+          if (v === true) return `<td${cls}><span class="yes" aria-label="${L().included}">${CHECK}</span></td>`;
+          if (v === false) return `<td${cls}><span class="no" aria-label="${L().notIncluded}">${DASH}</span></td>`;
           return `<td${cls}>${v}</td>`;
         }).join("");
       }
@@ -856,19 +1064,19 @@ window.spendOnePrefill = window.readSpendOnePrefill();
     const p = PLANS[cart.plan];
     cart.seats = clampSeats(cart.seats, cart.plan);
     const q = quote(cart.plan, cart.seats, cart.cycle);
-    const period = cart.cycle === "yearly" ? "jährlich" : "monatlich";
+    const yearly = cart.cycle === "yearly";
     $("sumPlan").textContent = `Demo AI Studio ${p.name}`;
-    $("sumPer").textContent = `${eur(p[cart.cycle])} je Nutzer und Monat, ${period} abgerechnet` + (p.min > 1 ? `, ab ${p.min} Nutzern` : "");
+    $("sumPer").textContent = L().sumPer(eur(p[cart.cycle]), yearly, p.min);
     $("seats2").value = cart.seats;
     $("seats2").min = p.min;
-    $("lineLabel").textContent = `${cart.seats} x ${eur(p.monthly)} x ${q.months} ${q.months === 1 ? "Monat" : "Monate"}`;
+    $("lineLabel").textContent = `${cart.seats} x ${eur(p.monthly)} x ${q.months} ${L().months(q.months)}`;
     $("lineAmt").textContent = eur(q.list);
     $("discRow").hidden = q.discount <= 0;
     $("discAmt").textContent = "-" + eur(q.discount);
     $("sumNet").textContent = eur(q.net);
     $("sumVat").textContent = eur(q.vat);
     $("sumGross").textContent = eur(q.gross);
-    $("renewText").textContent = `Danach ${eur(q.gross)} ${period} ab ${fmtDate(nextBilling(cart.cycle))}. Kündbar zum Ende des Abrechnungszeitraums.`;
+    $("renewText").textContent = L().renew(eur(q.gross), yearly, fmtDate(nextBilling(cart.cycle)));
   }
 
   function renderAll() {
@@ -897,12 +1105,20 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   $("split").addEventListener("input", e => setSplit(e.target.value));
   setSplit($("split").value);
 
+  // ---------- Select options in the current language ----------
+  function renderSelects() {
+    [["salutation", L().salutations], ["country", L().countries]].forEach(([id, names]) => {
+      $(id).querySelectorAll("option").forEach(o => { if (names[o.value]) o.textContent = names[o.value]; });
+    });
+  }
+
   // ---------- SpendOne prefill (all keys optional) ----------
-  const COUNTRY_NAMES = {
-    Deutschland: ["de", "deu", "deutschland", "germany"],
-    "Österreich": ["at", "aut", "österreich", "austria"],
-    Schweiz: ["ch", "che", "schweiz", "switzerland"],
+  const COUNTRY_CODES = {
+    DE: ["de", "deu", "deutschland", "germany"],
+    AT: ["at", "aut", "österreich", "austria"],
+    CH: ["ch", "che", "schweiz", "switzerland"],
   };
+  const prefill = window.spendOnePrefill;
   function applySpendOnePrefill(p) {
     if (!p) return;
     const set = (id, v) => { if (v) $(id).value = v; };
@@ -923,18 +1139,22 @@ window.spendOnePrefill = window.readSpendOnePrefill();
     }
     if (p.country) {
       const c = p.country.trim().toLowerCase();
-      const match = Object.keys(COUNTRY_NAMES).find(n => COUNTRY_NAMES[n].includes(c));
+      const match = Object.keys(COUNTRY_CODES).find(k => COUNTRY_CODES[k].includes(c));
       const sel = $("country");
       if (match) sel.value = match;
-      else { const o = document.createElement("option"); o.textContent = p.country; sel.appendChild(o); sel.value = p.country; }
+      else { const o = document.createElement("option"); o.value = o.textContent = p.country; sel.appendChild(o); sel.value = p.country; }
     }
-    const lines = [`Bestelldaten aus SpendOne übernommen${p.orderNo ? ` (${p.orderNo})` : ""}.`];
-    if (p.items && p.items.length) lines.push("Artikel: " + p.items.map(i => i.name).join(", "));
-    if (p.total) lines.push("Gesamt laut SpendOne: " + p.total);
+  }
+  function renderSpendOneNote() {
+    const p = prefill;
+    if (!p) return;
+    const lines = [L().spendoneImported(p.orderNo)];
+    if (p.items && p.items.length) lines.push(L().spendoneItems + p.items.map(i => i.name).join(", "));
+    if (p.total) lines.push(L().spendoneTotal + p.total);
     $("spendoneNote").textContent = lines.join("\n");
     $("spendoneNote").hidden = false;
   }
-  applySpendOnePrefill(window.spendOnePrefill);
+  applySpendOnePrefill(prefill);
 
   // ---------- Payment ----------
   document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => {
@@ -953,32 +1173,28 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   });
 
   // ---------- Submit (demo only, nothing is sent) ----------
-  $("checkout").addEventListener("submit", e => {
+  // The order keeps raw values, so the confirmation can be shown in either language.
+  $("checkoutForm").addEventListener("submit", e => {
     e.preventDefault();
-    const p = PLANS[cart.plan];
     const q = quote(cart.plan, cart.seats, cart.cycle);
-    const payLabel = { card: "Kreditkarte", invoice: "Kauf auf Rechnung", sepa: "SEPA-Lastschrift" };
-    // Card and bank inputs are never read or passed on
+    // Card inputs are never read or passed on
     const order = {
       orderNo: "DST-" + Math.floor(100000 + Math.random() * 900000),
-      plan: `Demo AI Studio ${p.name}`, sku: p.sku,
-      spec: `${cart.seats} Nutzer, ${eur(p[cart.cycle])} je Nutzer und Monat, ${cart.cycle === "yearly" ? "jährliche" : "monatliche"} Abrechnung`,
-      cycle: cart.cycle, seats: cart.seats,
-      net: eur(q.net), vat: eur(q.vat), gross: eur(q.gross),
-      start: fmtDate(new Date()), next: fmtDate(nextBilling(cart.cycle)),
+      plan: cart.plan, cycle: cart.cycle, seats: cart.seats,
+      net: q.net, vat: q.vat, gross: q.gross,
+      start: new Date().toISOString(), next: nextBilling(cart.cycle).toISOString(),
       company: $("company").value, vatId: $("vatId").value, poNumber: $("poNumber").value,
-      name: [$("salutation").value, $("firstName").value, $("lastName").value].filter(Boolean).join(" "),
+      salutation: $("salutation").value, firstName: $("firstName").value, lastName: $("lastName").value,
       email: $("email").value, invoiceEmail: $("invoiceEmail").value || $("email").value,
       adminEmail: $("adminEmail").value,
-      street: $("street").value, postcodeCity: [$("postcode").value, $("city").value].filter(Boolean).join(" "),
+      street: $("street").value, postcode: $("postcode").value, city: $("city").value,
       country: $("country").value,
-      payment: payLabel[document.querySelector('input[name="pay"]:checked').value],
     };
     try { sessionStorage.setItem("dstOrder", JSON.stringify(order)); } catch {}
     window.lastOrder = order;
     e.target.reset();
     document.querySelectorAll('input[name="pay"]')[0].dispatchEvent(new Event("change"));
-    go("bestaetigung");
+    go("confirm");
   });
 
   // ---------- Confirmation ----------
@@ -992,34 +1208,41 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   function renderConfirmation() {
     let o = window.lastOrder || null;
     if (!o) { try { o = JSON.parse(sessionStorage.getItem("dstOrder") || "null"); } catch {} }
+    if (o && !PLANS[o.plan]) o = null; // ignore orders saved by an older version of the page
     $("confDetails").hidden = !o;
     $("confEmpty").hidden = !!o;
     $("orderNoPill").hidden = !o;
     if (!o) {
-      $("confIntro").textContent = "Es liegt keine aktuelle Bestellung vor. Wählen Sie eine Edition, um ein Abo abzuschließen.";
+      $("confIntro").textContent = L().confEmpty;
       return;
     }
+    const p = PLANS[o.plan];
+    const yearly = o.cycle === "yearly";
     $("orderNo").textContent = o.orderNo;
-    $("confIntro").textContent = `Wir haben die Bestätigung an ${o.email} gesendet. Ihr Team kann sofort loslegen.`;
-    $("cPlan").textContent = o.plan;
-    $("cSpec").textContent = o.spec;
-    $("cNet").textContent = o.net;
-    $("cVat").textContent = o.vat;
-    $("cGross").textContent = o.gross;
-    $("cRenew").textContent = `Nächste Abrechnung am ${o.next} über ${o.gross}. Kündbar zum Ende des Abrechnungszeitraums.`;
-    $("cInvite").textContent = `${o.adminEmail} erhält eine Einladung zur Lizenzverwaltung.`;
-    $("cInvoiceMail").textContent = o.invoiceEmail;
-    setLines($("cAddress"), [o.company, o.name, o.street, o.postcodeCity, o.country]);
-    setLines($("cContact"), [o.email, o.vatId ? `USt-IdNr. ${o.vatId}` : ""]);
+    $("confIntro").textContent = L().confIntro(o.email);
+    $("cPlan").textContent = `Demo AI Studio ${p.name}`;
+    $("cSpec").textContent = L().confSpec(o.seats, eur(p[o.cycle]), yearly);
+    $("cNet").textContent = eur(o.net);
+    $("cVat").textContent = eur(o.vat);
+    $("cGross").textContent = eur(o.gross);
+    $("cRenew").textContent = L().confRenew(fmtDate(o.next), eur(o.gross));
+    $("cInvite").textContent = L().confInvite(o.adminEmail);
+    const inv = $("cInvoiceLine"), b = document.createElement("b");
+    b.textContent = o.invoiceEmail;
+    inv.textContent = "";
+    inv.append(L().confInvoice[0], b, L().confInvoice[1]);
+    const name = [L().salutations[o.salutation], o.firstName, o.lastName].filter(Boolean).join(" ");
+    setLines($("cAddress"), [o.company, name, o.street, [o.postcode, o.city].filter(Boolean).join(" "), L().countries[o.country] || o.country]);
+    setLines($("cContact"), [o.email, o.vatId ? L().vatIdLine(o.vatId) : ""]);
     const facts = [
-      ["Abo-Nummer", o.orderNo],
-      ["Ihre Bestellnummer", o.poNumber],
-      ["Artikelnummer", o.sku],
-      ["Vertragsbeginn", o.start],
-      ["Lizenzen", `${o.seats} Nutzer`],
-      ["Abrechnung", o.cycle === "yearly" ? "Jährlich im Voraus" : "Monatlich im Voraus"],
-      ["Nächste Abrechnung", o.next],
-      ["Zahlungsart", o.payment],
+      [L().fSubNo, o.orderNo],
+      [L().fPo, o.poNumber],
+      [L().fSku, p.sku],
+      [L().fStart, fmtDate(o.start)],
+      [L().fLicenses, L().seatsN(o.seats)],
+      [L().fBilling, L().billingAdv(yearly)],
+      [L().fNext, fmtDate(o.next)],
+      [L().fPayment, L().creditCard],
     ];
     const dl = $("cFacts");
     dl.textContent = "";
@@ -1030,21 +1253,32 @@ window.spendOnePrefill = window.readSpendOnePrefill();
     });
   }
 
-  // ---------- Views (#kasse, #bestaetigung, anything else = shop) ----------
-  const VIEWS = { kasse: "viewCheckout", bestaetigung: "viewConfirm" };
+  // ---------- Views (route names follow the language, both always work) ----------
+  const ROUTES = {
+    checkout: { de: "kasse", en: "checkout", view: "viewCheckout" },
+    confirm: { de: "bestaetigung", en: "confirmation", view: "viewConfirm" },
+  };
+  const routeOf = hash => Object.keys(ROUTES).find(k => ROUTES[k].de === hash || ROUTES[k].en === hash);
+  function currentView() {
+    const r = routeOf(location.hash.slice(1));
+    return r ? ROUTES[r].view : "viewShop";
+  }
+  function setTitle() {
+    const id = currentView();
+    document.title = id === "viewCheckout" ? L().titleCheckout : id === "viewConfirm" ? L().titleConfirm : L().titleShop;
+  }
   function show() {
     const name = location.hash.slice(1);
-    const id = VIEWS[name] || "viewShop";
+    const id = currentView();
     ["viewShop", "viewCheckout", "viewConfirm"].forEach(v => $(v).hidden = v !== id);
     if (id === "viewCheckout") renderSummary();
     if (id === "viewConfirm") renderConfirmation();
     if (id === "viewShop" && name && $(name)) $(name).scrollIntoView();
     else window.scrollTo(0, 0);
-    document.title = id === "viewCheckout" ? "Kasse | Demo-Software-Tools"
-      : id === "viewConfirm" ? "Bestellbestätigung | Demo-Software-Tools"
-      : SHOP_TITLE;
+    setTitle();
   }
-  function go(name) {
+  function go(route) {
+    const name = ROUTES[route] ? ROUTES[route][lang] : route;
     if (location.hash.slice(1) === name) show(); else location.hash = name;
   }
   document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
@@ -1055,8 +1289,37 @@ window.spendOnePrefill = window.readSpendOnePrefill();
   }));
   window.addEventListener("hashchange", show);
 
-  renderCompare();
-  renderAll();
+  // ---------- Language switch ----------
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = L()[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", L()[el.dataset.i18nAria]));
+    document.querySelectorAll("[data-lang]").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    renderSelects();
+    renderCompare();
+    renderAll();
+    renderSpendOneNote();
+    if (currentView() === "viewConfirm") renderConfirmation();
+    setTitle();
+  }
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    lang = b.dataset.lang;
+    try { sessionStorage.setItem("dstLang", lang); } catch {}
+    // Keep the address in step: language in the link, route name in the chosen language
+    const url = new URL(location.href);
+    if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+    const r = routeOf(location.hash.slice(1));
+    if (r) url.hash = ROUTES[r][lang];
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    applyLanguage();
+  }));
+
+  applyLanguage();
   show();
 </script>
 </body>
